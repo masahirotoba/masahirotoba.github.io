@@ -1,59 +1,32 @@
-/* この本だけのデザイン。色はPAD講座のスライドに合わせている */
+/* ページ全体はmdBookの標準デザインのまま使う。ここにあるのは、本文の図と表のスタイルだけ */
 :root {
-  --navy: #193166;
-  --navy-label: #2c4989;
-  --chip: #d1dbf0;
-  --orange: #d9822b;
-  --red: #ed1a3d;
-  --green: #1c8f4a;
-  --green-bg: #c5e5d1;
-  --line: #c4c9d4;
-  --content-max-width: 780px;
+  --fig-text: #222;
+  --fig-dark: #333;
+  --fig-tag: #e8e8e8;
+  --fig-target: #111;
+  --fig-ng: #111;
+  --fig-attr-text: #111;
+  --fig-attr: #cfcfcf;
+  --fig-line: #ccc;
 }
-html {
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
-}
-.light {
-  --fg: #26292f;
-  --links: #2c4989;
-  --sidebar-bg: #193166;
-  --sidebar-fg: #e6ebf6;
-  --sidebar-active: #ffc58a;
-  --sidebar-non-existant: #8c9bbd;
-  --sidebar-spacer: #3a5188;
-  --inline-code-color: #193166;
-}
-/* 明るい配色だけで使うので、配色の切り替えボタンは出さない */
-#mdbook-theme-toggle, #theme-toggle { display: none; }
-
-.content main { line-height: 1.9; }
-.content main h1 {
-  color: var(--navy);
-  font-size: 2.6rem;
-  line-height: 1.4;
-  padding-bottom: 1.2rem;
-  border-bottom: 3px solid var(--navy);
-}
-.content main h2 { color: var(--navy); font-size: 2.1rem; line-height: 1.5; margin-top: 4.5rem; }
-.light .content main h1 a, .light .content main h2 a { color: inherit; }
 
 /* 図 */
 .fig {
   margin: 2.8rem 0;
   padding: 2.4rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--fig-line);
   border-radius: 6px;
   background: #fff;
-  color: #26292f;
+  color: #222;
   line-height: 1.6;
   overflow-x: auto;
 }
 .fig p { margin: 0; }
-.fig .cap { margin-bottom: 1.2rem; font-size: 1.4rem; color: #5c6270; }
-.fig .note { margin-top: 1.6rem; color: var(--navy); text-align: center; }
+.fig .cap { margin-bottom: 1.2rem; font-size: 1.4rem; color: #555; }
+.fig .note { margin-top: 1.6rem; color: var(--fig-text); text-align: center; }
 .cols { display: flex; gap: 2.4rem; align-items: center; }
 .cols > * { flex: 1; min-width: 0; }
-.cols > .to { flex: 0 0 auto; font-size: 2.4rem; color: var(--navy); }
+.cols > .to { flex: 0 0 auto; font-size: 2.4rem; color: var(--fig-text); }
 .cols.top { align-items: stretch; }
 @media (max-width: 640px) {
   .fig { padding: 1.6rem; }
@@ -62,38 +35,37 @@ html {
 }
 
 /* セレクターのチップ */
-.sel { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: .8rem 0; font-weight: 700; color: var(--navy); }
-.sel b { padding: .3rem 1.1rem; background: var(--chip); }
-.sel b.on { outline: 3px solid var(--orange); outline-offset: 1px; }
+.sel { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: .8rem 0; font-weight: 700; color: var(--fig-text); }
+.sel b { padding: .3rem 1.1rem; background: var(--fig-tag); }
+.sel b.on { outline: 3px solid var(--fig-target); outline-offset: 1px; }
 .sel b.off, .sel .off { opacity: .28; }
-.sel b i { font-style: normal; color: var(--green); background: var(--green-bg); margin: -.3rem -1.1rem -.3rem .4rem; padding: .3rem .8rem; display: inline-block; }
+.sel b i { font-style: normal; color: var(--fig-attr-text); background: var(--fig-attr); margin: -.3rem -1.1rem -.3rem .4rem; padding: .3rem .8rem; display: inline-block; }
 .sel .r { margin-left: .8rem; font-size: 1.45rem; }
-.sel .ng { color: var(--red); }
+.sel .ng { color: var(--fig-ng); }
 
 /* HTMLと画面 */
-.html { padding: 1.4rem; background: #f4f6fc; border: 1px solid #8c9bbd; font-family: Consolas, Menlo, "Noto Sans JP", monospace; font-size: 1.35rem; white-space: pre; overflow-x: auto; }
-.html mark { background: none; color: inherit; outline: 2px solid var(--orange); outline-offset: 2px; }
+.html { padding: 1.4rem; background: #f7f7f7; border: 1px solid #999; font-family: Consolas, Menlo, "Noto Sans JP", monospace; font-size: 1.35rem; white-space: pre; overflow-x: auto; }
+.html mark { background: none; color: inherit; outline: 2px solid var(--fig-target); outline-offset: 2px; }
 .screen { padding: 1.6rem 2rem; border: 1px solid #919191; border-radius: 6px; font-size: 1.4rem; }
 .screen span { display: block; margin: .3rem 0 1.2rem; padding: .4rem .8rem; border: 1px solid #777; border-radius: 3px; color: #777; }
-.screen em { display: block; width: 10rem; margin: 0 auto; padding: .4rem; border-radius: 6px; background: var(--navy-label); color: #fff; font-style: normal; font-weight: 700; text-align: center; }
+.screen em { display: block; width: 10rem; margin: 0 auto; padding: .4rem; border-radius: 6px; background: var(--fig-dark); color: #fff; font-style: normal; font-weight: 700; text-align: center; }
 
 /* 入れ子の箱 */
-.box { padding: .8rem 1.2rem 1.2rem; border: 1px solid #8c9bbd; background: rgba(44, 73, 137, .06); font-size: 1.4rem; }
+.box { padding: .8rem 1.2rem 1.2rem; border: 1px solid #999; background: rgba(0, 0, 0, .04); font-size: 1.4rem; }
 .box .box { margin-top: .6rem; }
 .row { display: flex; gap: .8rem; margin-top: .6rem; }
-.row div { flex: 1; padding: 1rem .4rem; border: 1px solid #8c9bbd; background: #fff; text-align: center; }
-.row div.on { outline: 3px solid var(--orange); }
+.row div { flex: 1; padding: 1rem .4rem; border: 1px solid #999; background: #fff; text-align: center; }
+.row div.on { outline: 3px solid var(--fig-target); }
 
 /* カード */
-.card { padding: 1.4rem; border: 1px solid var(--line); border-top: 5px solid var(--navy-label); background: #fcfcfc; font-size: 1.45rem; }
-.card.red { border-top-color: #b3132d; }
-.card strong { display: block; margin-bottom: .5rem; color: var(--navy); font-size: 1.6rem; }
-.card.red strong { color: #b3132d; }
+.card { padding: 1.4rem; border: 1px solid var(--fig-line); border-top: 5px solid var(--fig-dark); background: #fff; font-size: 1.45rem; }
+.card.red { border-top-color: #111; }
+.card strong { display: block; margin-bottom: .5rem; color: var(--fig-text); font-size: 1.6rem; }
+.card.red strong { color: #111; }
 
-/* 表と、前後のページへのボタン */
+/* 表 */
 .content th { white-space: nowrap; }
 .content td:nth-child(2):not(:last-child) { min-width: 5em; }
-.nav-wrapper a.mobile-nav-chapters, .nav-wide-wrapper a.nav-chapters:hover { color: #fff; }
 @media (max-width: 640px) {
   .sel { gap: .45rem; font-size: 1.35rem; }
   .sel b { padding: .3rem .6rem; }
