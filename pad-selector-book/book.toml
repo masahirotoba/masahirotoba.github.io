@@ -6,6 +6,8 @@ src = "src"
 
 [output.html]
 site-url = "/pad-selector-book/"
+default-theme = "coal"
+preferred-dark-theme = "coal"
 additional-css = ["theme/book.css"]
 
 [output.html.print]

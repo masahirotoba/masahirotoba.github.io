@@ -1,14 +1,70 @@
-/* ページ全体はmdBookの標準デザインのまま使う。ここにあるのは、本文の図と表のスタイルだけ */
+/* ページ全体は黒地に白い文字（GitHubのダーク配色）。図だけ白い背景にして、PAD講座のスライドの色を使う */
 :root {
-  --fig-text: #222;
-  --fig-dark: #333;
-  --fig-tag: #e8e8e8;
-  --fig-target: #111;
-  --fig-ng: #111;
-  --fig-attr-text: #111;
-  --fig-attr: #cfcfcf;
-  --fig-line: #ccc;
+  /* mdBookの配色。どの配色が選ばれていても、この色で表示する */
+  --bg: #0d1117;
+  --fg: #f0f6fc;
+  --links: #4493f8;
+  --icons: #9198a1;
+  --icons-hover: #f0f6fc;
+  --scrollbar: #656c76;
+  --sidebar-bg: #0d1117;
+  --sidebar-fg: #f0f6fc;
+  --sidebar-active: #f0f6fc;
+  --sidebar-non-existant: #9198a1;
+  --sidebar-spacer: #3d444d;
+  --sidebar-header-border-color: #1f6feb;
+  --inline-code-color: #f0f6fc;
+  --quote-bg: transparent;
+  --quote-border: #3d444d;
+  --table-border-color: #3d444d;
+  --table-header-bg: #0d1117;
+  --table-alternate-bg: #151b23;
+  --searchbar-bg: #151b23;
+  --searchbar-fg: #f0f6fc;
+  --searchbar-border-color: #3d444d;
+  --searchresults-header-fg: #9198a1;
+  --searchresults-border-color: #3d444d;
+  --searchresults-li-bg: #151b23;
+  --search-mark-bg: #bb8009;
+  --color-scheme: dark;
+  --content-max-width: 800px;
+
+  /* 図の色。PAD講座のスライドと同じ */
+  --fig-text: #193166;
+  --fig-dark: #2c4989;
+  --fig-tag: #d1dbf0;
+  --fig-target: #d9822b;
+  --fig-ng: #ed1a3d;
+  --fig-attr-text: #1c8f4a;
+  --fig-attr: #c5e5d1;
+  --fig-line: #c4c9d4;
 }
+html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+/* 配色は1つだけなので、切り替えボタンは出さない */
+#mdbook-theme-toggle { display: none; }
+
+/* 上の帯と、左の目次 */
+#mdbook-menu-bar { background: #1f242c; }
+#mdbook-sidebar { border-inline-end: 1px solid #3d444d; }
+.chapter li a.active { background: #2a3038; box-shadow: -4px 0 0 #1f6feb; }
+
+/* 本文 */
+.content main { line-height: 1.7; }
+.content main h1, .content main h2 { padding-bottom: .3em; border-bottom: 1px solid #3d444d; font-weight: 600; line-height: 1.4; }
+.content main h1 { font-size: 2em; }
+.content main h2 { font-size: 1.5em; margin-block-start: 2em; }
+.content main blockquote { margin: 2rem 0; padding: 0 1em; border-block: 0; border-inline-start: .25em solid var(--quote-border); color: #9198a1; }
+.content main :not(pre) > code { padding: .2em .4em; border-radius: 6px; background: #2a3038; }
+.content main pre > code { background: #151b23; border-radius: 6px; color: #f0f6fc; }
+.content main .hljs-tag { color: #f0f6fc; }
+.content main .hljs-name { color: #7ee787; }
+.content main .hljs-attr { color: #79c0ff; }
+.content main .hljs-string { color: #a5d6ff; }
+
+/* 表 */
+.content th { white-space: nowrap; }
+.content main table :is(th, td) { padding: 6px 13px; border: 1px solid var(--table-border-color); }
+.content td:nth-child(2):not(:last-child) { min-width: 5em; }
 
 /* 図 */
 .fig {
@@ -17,12 +73,12 @@
   border: 1px solid var(--fig-line);
   border-radius: 6px;
   background: #fff;
-  color: #222;
+  color: #26292f;
   line-height: 1.6;
   overflow-x: auto;
 }
 .fig p { margin: 0; }
-.fig .cap { margin-bottom: 1.2rem; font-size: 1.4rem; color: #555; }
+.fig .cap { margin-bottom: 1.2rem; font-size: 1.4rem; color: #5c6270; }
 .fig .note { margin-top: 1.6rem; color: var(--fig-text); text-align: center; }
 .cols { display: flex; gap: 2.4rem; align-items: center; }
 .cols > * { flex: 1; min-width: 0; }
@@ -44,32 +100,26 @@
 .sel .ng { color: var(--fig-ng); }
 
 /* HTMLと画面 */
-.html { padding: 1.4rem; background: #f7f7f7; border: 1px solid #999; font-family: Consolas, Menlo, "Noto Sans JP", monospace; font-size: 1.35rem; white-space: pre; overflow-x: auto; }
+.html { padding: 1.4rem; background: #f4f6fc; border: 1px solid #8c9bbd; font-family: Consolas, Menlo, "Noto Sans JP", monospace; font-size: 1.35rem; white-space: pre; overflow-x: auto; }
 .html mark { background: none; color: inherit; outline: 2px solid var(--fig-target); outline-offset: 2px; }
 .screen { padding: 1.6rem 2rem; border: 1px solid #919191; border-radius: 6px; font-size: 1.4rem; }
 .screen span { display: block; margin: .3rem 0 1.2rem; padding: .4rem .8rem; border: 1px solid #777; border-radius: 3px; color: #777; }
 .screen em { display: block; width: 10rem; margin: 0 auto; padding: .4rem; border-radius: 6px; background: var(--fig-dark); color: #fff; font-style: normal; font-weight: 700; text-align: center; }
 
 /* 入れ子の箱 */
-.box { padding: .8rem 1.2rem 1.2rem; border: 1px solid #999; background: rgba(0, 0, 0, .04); font-size: 1.4rem; }
+.box { padding: .8rem 1.2rem 1.2rem; border: 1px solid #8c9bbd; background: rgba(44, 73, 137, .06); font-size: 1.4rem; }
 .box .box { margin-top: .6rem; }
 .row { display: flex; gap: .8rem; margin-top: .6rem; }
-.row div { flex: 1; padding: 1rem .4rem; border: 1px solid #999; background: #fff; text-align: center; }
+.row div { flex: 1; padding: 1rem .4rem; border: 1px solid #8c9bbd; background: #fff; text-align: center; }
 .row div.on { outline: 3px solid var(--fig-target); }
 
 /* カード */
 .card { padding: 1.4rem; border: 1px solid var(--fig-line); border-top: 5px solid var(--fig-dark); background: #fff; font-size: 1.45rem; }
-.card.red { border-top-color: #111; }
+.card.red { border-top-color: #b3132d; }
 .card strong { display: block; margin-bottom: .5rem; color: var(--fig-text); font-size: 1.6rem; }
-.card.red strong { color: #111; }
-
-/* 表 */
-.content th { white-space: nowrap; }
-.content td:nth-child(2):not(:last-child) { min-width: 5em; }
+.card.red strong { color: #b3132d; }
 @media (max-width: 640px) {
   .sel { gap: .45rem; font-size: 1.35rem; }
   .sel b { padding: .3rem .6rem; }
   .sel b i { margin: -.3rem -.6rem -.3rem .3rem; padding: .3rem .5rem; }
-  .content table { font-size: 1.35rem; }
-  .content td, .content th { padding: 3px 8px; }
 }
