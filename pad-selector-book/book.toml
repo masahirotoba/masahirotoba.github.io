@@ -1,0 +1,15 @@
+[book]
+title = "PADのセレクター入門"
+description = "Power Automate for desktopのセレクターを、HTMLの読み方から学ぶ短い本です"
+language = "ja"
+src = "src"
+
+[output.html]
+site-url = "/pad-selector-book/"
+default-theme = "light"
+preferred-dark-theme = "light"
+additional-css = ["theme/book.css"]
+no-section-label = false
+
+[output.html.print]
+enable = false
