@@ -31,15 +31,11 @@ HTMLには、`form` や `input`、`button` といった文字が並んでいま�
 
 <div class="fig">
 <div class="sel big">&lt;<b>input</b><u>type="text"</u><u>name="username"</u>&gt;</div>
-<div class="cols top gap">
-<div class="card"><strong>タグ：部品の種類</strong>input なら入力欄、button ならボタン</div>
-<div class="card green"><strong>属性：部品の特徴</strong>属性名="値" の形で書かれる</div>
-</div>
 </div>
 
-先頭の `input` の部分を「タグ」と呼びます。タグは、部品の種類を表します。
+先頭の `input` の部分を「タグ」と呼びます。タグは、部品の種類を表します。inputなら入力欄、buttonならボタンです。
 
-その後ろの `type="text"` や `name="username"` の部分を「属性」と呼びます。属性は、部品の特徴を表します。
+その後ろの `type="text"` や `name="username"` の部分を「属性」と呼びます。属性は、部品の特徴を表していて、`属性名="値"` の形で書かれます。
 
 読み解くときのポイントは2つです。
 

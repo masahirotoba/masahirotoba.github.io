@@ -31,17 +31,19 @@
 
 HTML、UI要素、セレクターの関係を、一度まとめておきます。
 
+1. HTML：タグの集まりです。form、input、buttonなどのタグが集まって、Webページができています。
+2. UI要素：1つ1つのタグのことです。PADで取得する入力欄やボタンの正体は、HTMLのタグです。
+3. セレクター：UI要素を指定するための書き方です。タグの階層構造の中から、操作したいUI要素を指定します。
+
 <div class="fig">
-<div class="cols">
-<div><p class="cap">HTML（ログインフォーム）</p><div class="html"><mark>&lt;form&gt;</mark>
+<p class="cap">HTML（ログインフォーム）</p>
+<div class="html"><mark>&lt;form&gt;</mark>
   &lt;input name="username"&gt;
   &lt;input name="password"&gt;
   <mark>&lt;button&gt;ログイン&lt;/button&gt;</mark>
 &lt;/form&gt;</div>
 <p class="cap second">セレクター（ログインボタンを指定）</p>
-<div class="sel"><b>form</b>&gt;<b>button</b></div></div>
-<ol class="num"><li><strong>HTML：タグの集まり</strong>form、input、buttonなどのタグが集まって、Webページができている</li><li><strong>UI要素：1つ1つのタグ</strong>PADで取得する入力欄やボタンの正体は、HTMLのタグ</li><li><strong>セレクター：指定するための書き方</strong>タグの階層構造の中から、操作したいUI要素を指定する</li></ol>
-</div>
+<div class="sel"><b>form</b>&gt;<b>button</b></div>
 </div>
 
 この3つの関係がイメージできたら、次はいよいよセレクターの仕組みを見ていきます。
