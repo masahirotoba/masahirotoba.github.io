@@ -118,8 +118,43 @@ html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP
 .card.red { border-top-color: #b3132d; }
 .card strong { display: block; margin-bottom: .5rem; color: var(--fig-text); font-size: 1.6rem; }
 .card.red strong { color: #b3132d; }
+/* 図の中の小さな部品 */
+.fig .head { margin-bottom: 1.2rem; font-weight: 700; text-align: center; color: var(--fig-text); }
+.fig .second { margin-top: 1.6rem; }
+.fig .note.left { text-align: left; }
+.fig .note.ng { color: var(--fig-ng); }
+.fig .out { margin-top: 1.2rem; }
+.cols.gap { margin-top: 2rem; }
+.card.green { border-top-color: var(--fig-attr-text); }
+.card.green strong { color: var(--fig-attr-text); }
+.sel.mid { justify-content: center; }
+.sel.big { font-size: 1.7rem; }
+.sel u, .sel em { padding: .3rem .8rem; background: var(--fig-attr); color: var(--fig-attr-text); font-style: normal; text-decoration: none; }
+.sel em { font-size: 1.35rem; }
+.sel em.ng { color: var(--fig-ng); }
+.sel .sp { color: #919191; font-size: 2.2rem; line-height: 1; }
+.act { display: flex; gap: .6rem; align-items: center; margin: .8rem 0; font-size: 1.25rem; }
+.act > * { flex: 1; padding: .6rem .3rem; border: 1px solid var(--fig-text); text-align: center; }
+.act b { background: var(--fig-text); color: #fff; }
+.stack { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.stack div { min-width: 9rem; padding: .2rem .8rem; background: var(--fig-tag); color: var(--fig-text); font-weight: 700; text-align: center; }
+.screen span.pick { outline: 3px solid var(--fig-ng); outline-offset: 2px; }
+.screen em.on { outline: 3px solid var(--fig-target); outline-offset: 3px; }
+.html s { display: inline-block; width: 1.9em; border-radius: 4px; background: var(--fig-text); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+.num { margin: 0; padding: 0; list-style: none; counter-reset: n; font-size: 1.45rem; }
+.num li { position: relative; margin: 0 0 1.4rem; padding-left: 4rem; counter-increment: n; }
+.num li:last-child { margin-bottom: 0; }
+.num li::before { content: counter(n); position: absolute; left: 0; top: .2rem; width: 2.6rem; line-height: 2.6rem; border-radius: 50%; background: var(--fig-target); color: #fff; font-weight: 700; text-align: center; }
+.num strong { display: block; color: var(--fig-text); font-size: 1.6rem; }
+
+/* 画面の写真 */
+.shot { display: block; width: 100%; margin: 2rem 0; border: 1px solid #3d444d; border-radius: 6px; background: #fff; }
+.shot.half { max-width: 500px; }
+
 @media (max-width: 640px) {
   .sel { gap: .45rem; font-size: 1.35rem; }
   .sel b { padding: .3rem .6rem; }
   .sel b i { margin: -.3rem -.6rem -.3rem .3rem; padding: .3rem .5rem; }
+  .sel.big { font-size: 1.35rem; }
+  .sel u, .sel em { padding: .3rem .5rem; }
 }

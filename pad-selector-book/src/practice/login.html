@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ログイン画面</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <h1>ログイン</h1>
+  <form>
+    <label data-for="username">ユーザー名</label>
+    <input type="text" name="username" data-prefix="user">
+    <label data-for="password">パスワード</label>
+    <input type="password" name="password" data-prefix="pass">
+    <button type="submit" data-prefix="btn">ログイン</button>
+  </form>
+  <p>※ ユーザー名：user、パスワード：pass を入力してください</p>
+</body>
+</html>

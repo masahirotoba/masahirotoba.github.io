@@ -1,0 +1,10 @@
+/* 練習用ページのデザイン */
+body { margin: 0; padding: 48px 16px; background: #f4f6f9; color: #1a1a1a; font: 16px/1.6 Meiryo, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+h1 { margin: 0 0 24px; font-size: 24px; text-align: center; color: #193166; }
+form { box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; max-width: 440px; margin: 0 auto; padding: 32px 40px; background: #fff; border: 1px solid #d5d9e0; border-radius: 8px; }
+label { font-size: 14px; font-weight: bold; }
+input { margin-bottom: 8px; padding: 10px 12px; font-size: 16px; border: 1px solid #9aa3af; border-radius: 4px; }
+button { margin-top: 8px; padding: 12px; font-size: 16px; font-weight: bold; color: #fff; background: #2c4989; border: 0; border-radius: 4px; cursor: pointer; }
+button:hover { background: #193166; }
+p { margin: 20px 0 0; font-size: 14px; text-align: center; color: #5c6270; }
+a { color: #2c4989; }
