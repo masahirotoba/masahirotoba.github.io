@@ -4,7 +4,7 @@
 
 ## 開き方
 
-<img class="shot half" src="images/ui-elements.png" alt="PADのUI要素の一覧で「ユーザー名」を右クリックし、「編集」を選ぶ画面">
+<img class="shot" src="images/ui-elements.png" alt="PADのUI要素の一覧で「ユーザー名」を右クリックし、「編集」を選ぶ画面">
 
 画面右側のUI要素の一覧から、編集したいUI要素をダブルクリックします。右クリックして「編集」を選んでも大丈夫です。
 
